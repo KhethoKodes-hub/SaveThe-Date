@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save the Date - Drop by Drop Outreach</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1f44 0%, #1e3c72 30%, #2a5298 70%, #7e22ce 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+            position: relative;
+        }
+
+        .water-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .water-drop {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            animation: fall linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            to {
+                top: 100vh;
+                opacity: 0;
+            }
+        }
+
+        /* Wave Animation */
+        .wave {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .wave-layer {
+            position: absolute;
+            bottom: 0;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,60 C300,100 600,20 900,60 C1200,100 1500,20 1800,60 L1800,120 L0,120 Z" fill="rgba(168,216,255,0.3)"/></svg>');
+            background-size: 50% 100%;
+            animation: wave-move 15s linear infinite;
+        }
+
+        .wave-layer:nth-child(2) {
+            animation: wave-move 20s linear infinite reverse;
+            opacity: 0.5;
+        }
+
+        @keyframes wave-move {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Bubble Animation */
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(168, 216, 255, 0.3));
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: rise linear infinite;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes rise {
+            to {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .invitation-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .invitation-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate-gradient 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate-gradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Ripple effect on click */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+            animation: ripple-effect 1.5s ease-out;
+        }
+
+        @keyframes ripple-effect {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-container::after {
+            content: '💧';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.5em;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .logo-container:hover::after {
+            opacity: 1;
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            display: block;
+        }
+
+        h1 {
+            font-size: 4.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #a8d8ff, #7e22ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse-glow 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 10px rgba(168, 216, 255, 0.5));
+                transform: scale(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 25px rgba(168, 216, 255, 0.8));
+                transform: scale(1.02);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: fade-slide-up 1s ease-out 0.3s both;
+        }
+
+        @keyframes fade-slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 0.9;
+                transform: translateY(0);
+            }
+        }
+
+        .date-box {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+                        color: #0a1f44;
+
+            animation: fade-slide-up 1s ease-out 0.5s both;
+        }
+
+        .date-box:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(168, 216, 255, 0.4);
+        }
+
+       .date {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0a1f44;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        .year {
+            font-size: 1.5em;
+            opacity: 0.9;
+            color: #0a1f44;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        .location {
+            font-size: 1.5em;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            animation: fade-slide-up 1s ease-out 0.7s both;
+        }
+
+        .location i {
+            margin-right: 10px;
+            color: #a8d8ff;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Countdown Styles */
+        .countdown-section {
+            margin: 50px 0;
+        }
+
+        .countdown-title {
+            font-size: 2em;
+            margin-bottom: 30px;
+            font-weight: 600;
+
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 20px;
+            min-width: 140px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, background 0.3s ease;
+            animation: fade-scale-in 0.6s ease-out both;
+            cursor: pointer;
+                        color: #0a1f44;
+
+        }
+
+        .countdown-item:nth-child(1) { animation-delay: 0.9s; }
+        .countdown-item:nth-child(2) { animation-delay: 1.0s; }
+        .countdown-item:nth-child(3) { animation-delay: 1.1s; }
+        .countdown-item:nth-child(4) { animation-delay: 1.2s; }
+        
+
+        @keyframes fade-scale-in {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .countdown-value {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff, #a8d8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            transition: transform 0.3s ease;
+                        color: #0a1f44;
+
+        }
+
+        .countdown-item:hover .countdown-value {
+            transform: scale(1.1);
+                        color: #0a1f44;
+
+        }
+
+        .countdown-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+                        color: #0a1f44;
+
+        }
+
+        /* Highlights Section */
+        .highlights-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin-top: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fade-slide-up 1s ease-out 1.4s both;
+        }
+
+        .highlights-title {
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .highlights-title::after {
+            content: '💧';
+            position: absolute;
+            margin-left: 15px;
+            animation: spin-drop 3s linear infinite;
+        }
+
+        @keyframes spin-drop {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .highlight-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-item::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, rgba(168, 216, 255, 0.3));
+            transition: top 0.5s ease;
+        }
+
+        .highlight-item:hover::before {
+            top: 0;
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .highlight-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-item:hover .highlight-icon {
+            transform: scale(1.2) rotateY(360deg);
+        }
+
+        .highlight-text {
+            font-size: 1.2em;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+            animation: fade-slide-up 1s ease-out 1.6s both;
+        }
+
+        .cta-title {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta-subtitle {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 180, 216, 0.4);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 180, 216, 0.6);
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        .brandscapers-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .brandscapers-logo {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .brandscapers-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .brandscapers-text {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce-slow 2s ease-in-out infinite;
+            z-index: 100;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 2em;
+        }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 10px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3em;
+            }
+            
+            .subtitle {
+                font-size: 1.4em;
+            }
+            
+            .date {
+                font-size: 2em;
+            }
+            
+            .countdown-item {
+                min-width: 120px;
+                padding: 25px 15px;
+            }
+            
+            .countdown-value {
+                font-size: 2.8em;
+            }
+            
+            .logo-img {
+                height: 60px;
+            }
+            
+            .invitation-card {
+                padding: 40px 25px;
+            }
+
+            .highlights-title {
+                font-size: 1.8em;
+            }
+
+            .cta-title {
+                font-size: 2em;
+            }
+
+            .cta-subtitle {
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .countdown-container {
+                gap: 15px;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.2em;
+            }
+            
+            .logo-section {
+                gap: 20px;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .date-box {
+                padding: 15px 30px;
+            }
+
+            .location {
+                font-size: 1.2em;
+            }
+
+            .cta-button {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="water-background" id="waterBackground"></div>
+    <div class="wave">
+        <div class="wave-layer"></div>
+        <div class="wave-layer"></div>
+    </div>
+    
+    <div class="container">
+        <div class="invitation-card" id="invitationCard">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="assets/RandWaterLogo.png" alt="Rand Water Logo" class="logo-img">
+                </div>
+                <div class="logo-container">
+                    <img src="assets/waterwise.jpeg" alt="Water Wise Logo" class="logo-img">
+                </div>
+            </div>
+            
+            <h1>SAVE THE DATE</h1>
+            <div class="subtitle">Drop-by-Drop Outreach Summit</div>
+            
+            <div class="date-box">
+                <div class="date">30 - 31 OCTOBER</div>
+                <div class="year">2025</div>
+            </div>
+            
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                Uncle Toms Community Hall, Orlando West, Soweto
+            </div>
+            
+            <div class="countdown-section">
+                <div class="countdown-title">Countdown to the Summit</div>
+                <div class="countdown-container">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlights-section">
+            <div class="highlights-title">Summit Highlights</div>
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <span class="highlight-icon">💧</span>
+                    <div class="highlight-text">Water Conservation Demonstrations & Workshops</div>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-icon">🤝</span>
+                    <div class="highlight-text">Community Engagement & Networking</div>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-icon">🎓</span>
+                    <div class="highlight-text">Skills Development & Training Sessions</div>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-icon">🏆</span>
+                    <div class="highlight-text">Youth Innovation Challenge</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <div class="cta-title">Be Part of the Change</div>
+            <div class="cta-subtitle">Join us for this transformative 2-day summit focused on water conservation, community engagement, and sustainable solutions for our future.</div>
+            <a href="#" class="cta-button"><span>RSVP Now</span></a>
+        </div>
+        
+        <div class="footer">
+            <p>Drop by Drop Outreach Summit | 30-31 October 2025</p>
+            <p>Uncle Toms Community Hall, Orlando West, Soweto</p>
+            <div class="brandscapers-section">
+                <span class="brandscapers-text">Powered by</span>
+                <img src="assets/brandscaperslogo.jpeg" alt="Brandscapers Africa Logo" class="brandscapers-logo">
+                <span class="brandscapers-text">Brandscapers Africa</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+
+    <script>
+        // Create water droplets
+        function createWaterDroplet() {
+            const droplet = document.createElement('div');
+            droplet.className = 'water-drop';
+            droplet.style.left = Math.random() * 100 + '%';
+            droplet.style.top = '-20px';
+            droplet.style.animationDuration = (Math.random() * 2 + 1) + 's';
+            document.getElementById('waterBackground').appendChild(droplet);
+            
+            setTimeout(() => droplet.remove(), 3000);
+        }
+
+        // Create bubbles
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.width = (Math.random() * 30 + 10) + 'px';
+            bubble.style.height = bubble.style.width;
+            bubble.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            document.getElementById('waterBackground').appendChild(bubble);
+            
+            setTimeout(() => bubble.remove(), 8000);
+        }
+
+        // Generate water droplets and bubbles
+        setInterval(createWaterDroplet, 200);
+        setInterval(createBubble, 1000);
+
+        // Ripple effect on card click
+        document.getElementById('invitationCard').addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = e.clientX - this.getBoundingClientRect().left - 150 + 'px';
+            ripple.style.top = e.clientY - this.getBoundingClientRect().top - 150 + 'px';
+            this.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 1500);
+        });
+
+        // Countdown to event
+        function updateCountdown() {
+            const eventDate = new Date('2025-10-30T09:00:00');
+            const now = new Date();
+            const diff = eventDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+
+        // Initialize countdown
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Hide scroll indicator on scroll
+        let scrollTimeout;
+        window.addEventListener('scroll', function() {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (scrollIndicator) {
+                scrollIndicator.style.opacity = '0';
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    if (window.scrollY < 100) {
+                        scrollIndicator.style.opacity = '0.7';
+                    }
+                }, 1000);
+            }
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.invitation-card, .highlights-section');
+            parallaxElements.forEach(el => {
+                const speed = 0.5;
+                el.style.transform = `translateY(${scrolled * speed * 0.1}px)`;
+            });
+        });
+
+        // Add interactive hover sound effect (visual feedback)
+        const highlightItems = document.querySelectorAll('.highlight-item');
+        highlightItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            });
+        });
+
+        // Countdown item click animation
+        const countdownItems = document.querySelectorAll('.countdown-item');
+        countdownItems.forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 10);
+            });
+        });
+
+        // Add dynamic gradient animation
+        let hue = 0;
+        setInterval(() => {
+            hue = (hue + 1) % 360;
+            document.body.style.background = `linear-gradient(135deg, 
+                hsl(${hue}, 70%, 15%) 0%, 
+                hsl(${(hue + 30) % 360}, 60%, 25%) 30%, 
+                hsl(${(hue + 60) % 360}, 50%, 35%) 70%, 
+                hsl(${(hue + 90) % 360}, 60%, 30%) 100%)`;
+        }, 100);
+
+        // Mobile touch interactions
+        if ('ontouchstart' in window) {
+            document.querySelectorAll('.countdown-item, .highlight-item, .logo-container').forEach(el => {
+                el.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                el.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+            });
+        }
+    </script>
+</body>
+</html>
