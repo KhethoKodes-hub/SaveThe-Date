@@ -231,6 +231,56 @@
             max-width: 100%;
         }
 
+        /* Custom Logo Styles */
+        .logo-design {
+            width: 120px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rand-water-logo {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .water-wise-logo {
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-water-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .logo-container:hover .logo-water-effect {
+            transform: translateX(100%);
+        }
+
+        .logo-text {
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-icon {
+            margin-right: 5px;
+            font-size: 0.9em;
+        }
+
         h1 {
             font-size: clamp(2rem, 7vw, 3.5rem);
             font-weight: 800;
@@ -648,8 +698,10 @@
                 padding: 12px;
             }
             
-            .logo-img {
+            .logo-design {
+                width: 100px;
                 height: 50px;
+                font-size: 0.9em;
             }
             
             .date-box {
@@ -721,8 +773,10 @@
                 border-radius: 12px;
             }
             
-            .logo-img {
+            .logo-design {
+                width: 90px;
                 height: 45px;
+                font-size: 0.8em;
             }
             
             h1 {
@@ -920,11 +974,22 @@
         <div class="invitation-card" id="invitationCard">
             <div class="logo-section">
                 <div class="logo-container">
-                    <!-- Using placeholder images since actual images aren't loading -->
-                    <div style="width: 120px; height: 60px; background: linear-gradient(135deg, #1e3c72, #2a5298); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">RAND WATER</div>
+                    <!-- Enhanced Rand Water Logo -->
+                    <div >    <img src="assets/RandWaterLogo.png" alt="Rand Water Logo" class="logo-img">
+
+                        <div class="logo-water-effect"></div>
+                        <div >
+                            
+                        </div>
+                    </div>
                 </div>
                 <div class="logo-container">
-                    <div style="width: 120px; height: 60px; background: linear-gradient(135deg, #00b4d8, #0077b6); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">WATER WISE</div>
+                    <!-- Enhanced Water Wise Logo -->
+                    <div >    <img src="assets/waterwise.jpeg" alt="Rand Water Logo" class="logo-img">
+                        <div class="logo-water-effect"></div>
+                        <div class="logo-text">
+                        </div>
+                    </div>
                 </div>
             </div>
             
@@ -997,7 +1062,7 @@
             <p>Uncle Toms Community Hall, Orlando West, Soweto</p>
             <div class="brandscapers-section">
                 <span class="brandscapers-text">Powered by</span>
-                <div style="width: 100px; height: 35px; background: linear-gradient(135deg, #7e22ce, #a855f7); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.8rem;">BRANDSCAPERS</div>
+                      <img src="assets/brandscaperslogo.jpeg" alt="Rand Water Logo" class="logo-img">
                 <span class="brandscapers-text">Brandscapers Africa</span>
             </div>
         </div>
